@@ -1,0 +1,14 @@
+:80 {
+	redir /app /app/
+	handle_path /app/* {
+		reverse_proxy painel:80
+	}
+	redir /calendario /calendario/
+	handle_path /calendario/* {
+		reverse_proxy calendario:3000
+	}
+	handle {
+		root * /srv/portal
+		file_server
+	}
+}
